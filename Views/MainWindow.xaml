@@ -1,0 +1,23 @@
+﻿<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" mc:Ignorable="d"
+        x:Class="ColorPicker.Views.MainWindow"
+		xmlns:res="clr-namespace:ColorPicker.Resources"
+		Title="{x:Static res:Strings.Window_Title}" Height="360" Width="300" MinHeight="200" MinWidth="300"
+		WindowStartupLocation="CenterScreen" FontSize="10" ResizeMode="CanResizeWithGrip"
+		Background="{DynamicResource SurfaceBrush}" Foreground="{DynamicResource ForegroundBrush}" FontFamily="Segoe UI Variable Text, Segoe UI, sans-serif" >
+	<Window.Effect>
+		<DropShadowEffect Opacity="0.14" BlurRadius="12" ShadowDepth="4" Color="{DynamicResource ForegroundColor}"/>
+	</Window.Effect>
+	<DockPanel>
+		<StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Orientation="Horizontal" Height="30" Margin="0,2,0,4">
+			<Label Margin="8,0,4,0">R</Label>
+			<TextBox x:Name="RBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<Label Margin="4,0,4,0">G</Label>
+			<TextBox x:Name="GBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<Label Margin="4,0,4,0">B</Label>
+			<TextBox x:Name="BBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<Label Margin="8,0,4,0">Hex</Label>
+			<TextBox x:Name="HBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="64"/>
+		</StackPanel>
+		<UniformGrid x:Name="PixelGrid" Rows="32" Columns="32" ToolTip="{x:Static res:Strings.TT_Grid}"/>
+	</DockPanel>
+</Window>
