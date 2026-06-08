@@ -12,6 +12,8 @@
 
 A lightweight WPF desktop application that enables color picking from the screen.
 
+![Screenshot](https://github.com/TheBlueHeron/ColorPicker/blob/master/Screenshot.png)
+
 ---
 
 ## ✨ Features

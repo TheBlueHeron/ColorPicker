@@ -200,7 +200,7 @@ public partial class MainWindow : Window
     {
         base.OnSourceInitialized(e);
         NativeMethods.ApplyTheme(this, App.IsSystemDark());
-        NativeMethods.SetWindowIncludeInCapture(this, false);
+        //NativeMethods.SetWindowIncludeInCapture(this, false);
     }
 
     #endregion
