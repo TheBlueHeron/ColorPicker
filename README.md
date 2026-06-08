@@ -8,7 +8,7 @@
 [![Forks](https://img.shields.io/github/forks/TheBlueHeron/ColorPicker?style=flat)](https://github.com/TheBlueHeron/ColorPicker/network)
 [![Issues](https://img.shields.io/github/issues/TheBlueHeron/ColorPicker)](https://github.com/TheBlueHeron/ColorPicker/issues)
 [![Last Commit](https://img.shields.io/github/last-commit/TheBlueHeron/ColorPicker/master)](https://github.com/TheBlueHeron/ColorPicker/commits/master)
-[![License](https://img.shields.io/github/license/TheBlueHeron/ColorPicker)](https://github.com/TheBlueHeron/ColorPicker/blob/master/LICENSE.txt)
+[![License](https://img.shields.io/github/license/TheBlueHeron/ColorPicker)](https://github.com/TheBlueHeron/ColorPicker/blob/master/License.txt)
 
 A lightweight WPF desktop application that enables color picking from the screen.
 
@@ -107,4 +107,4 @@ Contributions are welcome! Please open an [issue](https://github.com/TheBlueHero
 
 ## 📄 License
 
-Distributed under the Unlicense License. See [`LICENSE`](LICENSE) for details.
+Distributed under the Unlicense License. See [`LICENSE`](LICENSE.txt) for details.
