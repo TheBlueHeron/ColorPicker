@@ -10,13 +10,13 @@
 	<DockPanel>
 		<StackPanel DockPanel.Dock="Bottom" VerticalAlignment="Bottom" Orientation="Horizontal" Height="30" Margin="0,2,0,4">
 			<Label Margin="8,0,4,0">R</Label>
-			<TextBox x:Name="RBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<TextBox x:Name="RBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36" IsReadOnly="True"/>
 			<Label Margin="4,0,4,0">G</Label>
-			<TextBox x:Name="GBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<TextBox x:Name="GBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36" IsReadOnly="True"/>
 			<Label Margin="4,0,4,0">B</Label>
-			<TextBox x:Name="BBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36"/>
+			<TextBox x:Name="BBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="36" IsReadOnly="True"/>
 			<Label Margin="8,0,4,0">Hex</Label>
-			<TextBox x:Name="HBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="64"/>
+			<TextBox x:Name="HBox" Margin="4,0,4,0" FontSize="10" Padding="4" Width="64" IsReadOnly="True"/>
 		</StackPanel>
 		<Border x:Name="SampleBar" DockPanel.Dock="Bottom" Height="4" Margin="0,2,0,0"></Border>
 		<UniformGrid x:Name="PixelGrid" Rows="32" Columns="32" ToolTip="{x:Static res:Strings.TT_Grid}"/>
