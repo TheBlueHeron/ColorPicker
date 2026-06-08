@@ -61,7 +61,8 @@ namespace ColorPicker.Resources {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Right-Click to select color.
+        ///   Looks up a localized string similar to Left-Click to toggle sampling
+        ///Right-Click to select color.
         /// </summary>
         public static string TT_Grid {
             get {

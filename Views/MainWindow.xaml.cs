@@ -19,9 +19,12 @@ public partial class MainWindow : Window
     #region Objects and variables
 
     private const int GRIDSIZE = 32;
-
+    private const int SENSITIVITY = 30;
+    
     private readonly PixelCell[,] mCells = new PixelCell[GRIDSIZE, GRIDSIZE];
+    private readonly int mHalfGridSize = GRIDSIZE / 2;
     private bool mIsFrozen;
+    private POINT mLastPoint = new() { X = -1, Y = -1 };
     private PixelCell? mSelectedCell;
     private DispatcherTimer mTimer = null!;
 
@@ -49,15 +52,14 @@ public partial class MainWindow : Window
     /// </summary>
     /// <param name="x">The horizontal position</param>
     /// <param name="y">The vertical position</param>
-    /// <param name="size">The size of the sample</param>
     /// <returns>A <see cref="Bitmap"/></returns>
-    private static Bitmap CaptureArea(int x, int y, int size)
+    private static Bitmap CaptureArea(int x, int y)
     {
-        var bmp = new Bitmap(size, size);
+        var bmp = new Bitmap(GRIDSIZE, GRIDSIZE);
 
         using (var g = Graphics.FromImage(bmp))
         {
-            g.CopyFromScreen(x, y, 0, 0, new Size(size, size));
+            g.CopyFromScreen(x, y, 0, 0, new Size(GRIDSIZE, GRIDSIZE));
         }
         return bmp;
     }
@@ -71,7 +73,7 @@ public partial class MainWindow : Window
         {
             for (var c = 0; c < GRIDSIZE; c++)
             {
-                var isCenter = r == 16 && c == 16;
+                var isCenter = r == mHalfGridSize && c == mHalfGridSize;
                 var cell = new PixelCell(r, c)
                 {
                     BorderBrush = isCenter ? Brushes.Red : Brushes.Gray,
@@ -93,7 +95,7 @@ public partial class MainWindow : Window
     {
         mTimer = new DispatcherTimer
         {
-            Interval = TimeSpan.FromMilliseconds(30)
+            Interval = TimeSpan.FromMilliseconds(SENSITIVITY)
         };
         mTimer.Tick += (_, __) => UpdateGrid();
         mTimer.Start();
@@ -119,21 +121,22 @@ public partial class MainWindow : Window
         WipeSelection();
         GetCursorPos(out var p);
 
-        var half = GRIDSIZE / 2;
-        var size = GRIDSIZE;
-
-        using var bmp = CaptureArea(p.X - half, p.Y - half, size);
-        for (var r = 0; r < GRIDSIZE; r++)
+        if (p.X != mLastPoint.X || p.Y != mLastPoint.Y)
         {
-            for (var c = 0; c < GRIDSIZE; c++)
+            using var bmp = CaptureArea(p.X - mHalfGridSize, p.Y - mHalfGridSize);
+            for (var r = 0; r < GRIDSIZE; r++)
             {
-                var px = bmp.GetPixel(c, r);
-                var wpfColor = Color.FromRgb(px.R, px.G, px.B);
-                var cell = mCells[r, c];
+                for (var c = 0; c < GRIDSIZE; c++)
+                {
+                    var px = bmp.GetPixel(c, r);
+                    var wpfColor = Color.FromRgb(px.R, px.G, px.B);
+                    var cell = mCells[r, c];
 
-                cell.Background = new SolidColorBrush(wpfColor);
-                cell.Color = wpfColor;
+                    cell.Background = new SolidColorBrush(wpfColor);
+                    cell.Color = wpfColor;
+                }
             }
+            mLastPoint = p;
         }
     }
 
@@ -144,7 +147,7 @@ public partial class MainWindow : Window
     {
         if (mSelectedCell != null) // wipe selection
         {
-            var isCenter = mSelectedCell.Row == 16 && mSelectedCell.Col == 16;
+            var isCenter = mSelectedCell.Row == mHalfGridSize && mSelectedCell.Col == mHalfGridSize;
 
             mSelectedCell.BorderBrush = isCenter ? Brushes.Red : Brushes.Gray;
             mSelectedCell.BorderThickness = isCenter ? new Thickness(0.8) : new Thickness(0.2);
@@ -172,6 +175,8 @@ public partial class MainWindow : Window
 
         mSelectedCell.BorderBrush = Brushes.Green;
         mSelectedCell.BorderThickness = new Thickness(1.0);
+        SampleBar.Background = new SolidColorBrush(mSelectedCell.Color);
+
         RBox.Text = mSelectedCell.Color.R.ToString(null, null);
         GBox.Text = mSelectedCell.Color.G.ToString(null, null);
         BBox.Text = mSelectedCell.Color.B.ToString(null, null);

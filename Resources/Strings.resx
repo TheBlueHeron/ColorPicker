@@ -118,7 +118,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="TT_Grid" xml:space="preserve">
-    <value>Right-Click to select color</value>
+    <value>Left-Click to toggle sampling
+Right-Click to select color</value>
     <comment>Tooltip for the sample grid</comment>
   </data>
   <data name="Window_Title" xml:space="preserve">
