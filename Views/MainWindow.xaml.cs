@@ -199,8 +199,8 @@ public partial class MainWindow : Window
     protected override void OnSourceInitialized(EventArgs e)
     {
         base.OnSourceInitialized(e);
-        NativeMethods.ApplyTheme(this, App.IsSystemDark());
-        //NativeMethods.SetWindowIncludeInCapture(this, false);
+        ApplyTheme(this, App.IsSystemDark());
+        SetWindowIncludeInCapture(this, false);
     }
 
     #endregion
