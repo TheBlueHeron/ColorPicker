@@ -102,7 +102,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Freezes and uynfreezes the captured sample when the user clicks the right mouse button.
+    /// Freezes and unfreezes the captured sample when the user clicks the right mouse button.
     /// </summary>
     public void ToggleFreeze()
     {
@@ -184,7 +184,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Disposes the <see cref="MainViewModel"/> and all cryptors when the window closes.
+    /// Releases the mouse hook.
     /// </summary>
     protected override void OnClosed(EventArgs e)
     {

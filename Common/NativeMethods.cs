@@ -80,7 +80,7 @@ internal sealed partial class NativeMethods
     /// <returns>The Id of the next hook</returns>
     private static IntPtr HookCallback(int nCode, IntPtr wParam, IntPtr lParam)
     {
-        if (nCode >= 0 && wParam == (IntPtr)WM_LBUTTONDOWN)
+        if (nCode >= 0 && wParam == WM_LBUTTONDOWN)
         {
             Application.Current.Dispatcher.Invoke(() =>
             {

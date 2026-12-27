@@ -1,6 +1,6 @@
 # ColorPicker
 
-[![.NET](https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
+[![.NET](https://img.shields.io/badge/.NET-11.0-512BD4?logo=dotnet)](https://dotnet.microsoft.com/download/dotnet/10.0)
 [![C#](https://img.shields.io/badge/C%23-14.0-239120?logo=csharp)](https://learn.microsoft.com/en-us/dotnet/csharp/)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078D4?logo=windows)](https://www.microsoft.com/windows)
 [![WPF](https://img.shields.io/badge/UI-WPF-0078D4)](https://learn.microsoft.com/en-us/dotnet/desktop/wpf/)
@@ -30,7 +30,7 @@ A lightweight WPF desktop application that enables color picking from the screen
 | Requirement | Version |
 |-------------|---------|
 | OS          | Windows 10 / 11 (x64) |
-| Runtime     | [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) |
+| Runtime     | [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0) |
 
 ---
 
@@ -39,7 +39,7 @@ A lightweight WPF desktop application that enables color picking from the screen
 ### Run from release
 
 1. Download the latest executable from the [Releases](https://github.com/TheBlueHeron/ColorPicker/releases) page.
-2. Ensure the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) is installed.
+2. Ensure the [.NET 11 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/11.0) is installed.
 3. Run `ColorPicker.exe`.
 
 ### Build from source
