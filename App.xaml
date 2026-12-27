@@ -9,7 +9,6 @@
 				<ResourceDictionary Source="Themes/Win11LightColors.xaml"/><!-- [0] Colour tokens — swapped at runtime by App.xaml.cs for dark/light -->
 				<ResourceDictionary Source="Themes/Win11Theme.xaml"/><!-- [1] Control templates (all use DynamicResource) -->
 			</ResourceDictionary.MergedDictionaries>
-			<BooleanToVisibilityConverter x:Key="BoolToVis"/>
 		</ResourceDictionary>
 	</Application.Resources>
 </Application>

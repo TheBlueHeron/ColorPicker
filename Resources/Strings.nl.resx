@@ -118,8 +118,8 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="TT_Grid" xml:space="preserve">
-    <value>Linksklikken om bemonstering in/uit te schakelen
-Rechtsklikken om een kleur te selecteren</value>
+    <value>Linksklik buiten het venster om bemonstering in/uit te schakelen
+Linksklik op een rastercel om een kleur te selecteren</value>
   </data>
   <data name="Window_Title" xml:space="preserve">
     <value>KleurKiezer</value>

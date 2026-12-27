@@ -60,8 +60,8 @@ dotnet publish ColorPicker/ColorPicker.csproj -c Release
 
 ## 🔐 Usage
 
-- Left-click to toggle color sampling
-- Right-click a cell in the sample grid to select a color
+- Left-click outside the app window to toggle color sampling
+- Left-click a cell in the sample grid to select a color
 - Copy color values from the sample output fields
 
 ---

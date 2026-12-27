@@ -29,6 +29,25 @@ internal sealed partial class NativeMethods
         public int Y;
     }
 
+    [StructLayout(LayoutKind.Sequential)]
+    private struct MSLLHOOKSTRUCT
+    {
+        public POINT Point;
+        public uint MouseData;
+        public uint Flags;
+        public uint Time;
+        public UIntPtr ExtraInfo;
+    }
+
+    [StructLayout(LayoutKind.Sequential)]
+    private struct RECT
+    {
+        public int Left;
+        public int Top;
+        public int Right;
+        public int Bottom;
+    }
+
     #endregion
 
     #region API
@@ -42,6 +61,10 @@ internal sealed partial class NativeMethods
     [LibraryImport("user32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
     internal static partial bool GetCursorPos(out POINT lpPoint);
+
+    [LibraryImport("user32.dll", SetLastError = true)]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool GetWindowRect(IntPtr hWnd, out RECT lpRect);
 
     [LibraryImport("kernel32.dll", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
     private static partial IntPtr GetModuleHandleW(string lpModuleName);
@@ -82,15 +105,32 @@ internal sealed partial class NativeMethods
     {
         if (nCode >= 0 && wParam == WM_LBUTTONDOWN)
         {
+            var clickPoint = Marshal.PtrToStructure<MSLLHOOKSTRUCT>(lParam).Point;
             Application.Current.Dispatcher.Invoke(() =>
             {
-                if (Application.Current.MainWindow is MainWindow mw)
+                if (Application.Current.MainWindow is MainWindow mw && IsPointInsideWindow(mw, clickPoint) is false)
                 {
                     mw.ToggleFreeze();
                 }
             });
         }
         return CallNextHookEx(mHookId, nCode, wParam, lParam);
+    }
+
+    /// <summary>
+    /// Determines whether a screen point is within the specified window.
+    /// </summary>
+    /// <param name="window">The window to check</param>
+    /// <param name="point">The screen point to check</param>
+    /// <returns><see langword="true"/> if inside, <see langword="false"/> if outside, or <see langword="null"/> if the window bounds could not be read.</returns>
+    private static bool? IsPointInsideWindow(Window window, POINT point)
+    {
+        var hwnd = new WindowInteropHelper(window).Handle;
+        if (hwnd == IntPtr.Zero || !GetWindowRect(hwnd, out var rect))
+        {
+            return null;
+        }
+        return point.X >= rect.Left && point.X < rect.Right && point.Y >= rect.Top && point.Y < rect.Bottom;
     }
 
     /// <summary>

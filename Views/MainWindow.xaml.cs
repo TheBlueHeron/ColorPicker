@@ -5,7 +5,6 @@ using System.Windows.Media;
 using System.Windows.Threading;
 using ColorPicker.Models;
 using static ColorPicker.NativeMethods;
-using Brushes = System.Windows.Media.Brushes;
 using Color = System.Windows.Media.Color;
 using Size = System.Drawing.Size;
 
@@ -38,6 +37,7 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        GridOverlay.GridSize = GRIDSIZE;
         mHookId = SetHook();
         InitializeGrid();
         StartSampling();
@@ -73,14 +73,8 @@ public partial class MainWindow : Window
         {
             for (var c = 0; c < GRIDSIZE; c++)
             {
-                var isCenter = r == mHalfGridSize && c == mHalfGridSize;
-                var cell = new PixelCell(r, c)
-                {
-                    BorderBrush = isCenter ? Brushes.Red : Brushes.Gray,
-                    BorderThickness = isCenter ? new Thickness(0.8) : new Thickness(0.2)
-                };
-
-                cell.MouseRightButtonDown += Cell_Selected;
+                var cell = new PixelCell(r, c);
+                cell.MouseLeftButtonDown += Cell_Selected;
 
                 mCells[r, c] = cell;
                 PixelGrid.Children.Add(cell);
@@ -102,7 +96,7 @@ public partial class MainWindow : Window
     }
 
     /// <summary>
-    /// Freezes and unfreezes the captured sample when the user clicks the right mouse button.
+    /// Freezes or unfreezes the captured sample.
     /// </summary>
     public void ToggleFreeze()
     {
@@ -145,13 +139,10 @@ public partial class MainWindow : Window
     /// </summary>
     private void WipeSelection()
     {
-        if (mSelectedCell != null) // wipe selection
+        if (mSelectedCell != null)
         {
-            var isCenter = mSelectedCell.Row == mHalfGridSize && mSelectedCell.Col == mHalfGridSize;
-
-            mSelectedCell.BorderBrush = isCenter ? Brushes.Red : Brushes.Gray;
-            mSelectedCell.BorderThickness = isCenter ? new Thickness(0.8) : new Thickness(0.2);
             mSelectedCell = null;
+            GridOverlay.SetSelectedCell(null, null, null);
         }
     }
 
@@ -172,9 +163,7 @@ public partial class MainWindow : Window
         }
         WipeSelection();
         mSelectedCell = (PixelCell)sender;
-
-        mSelectedCell.BorderBrush = Brushes.Green;
-        mSelectedCell.BorderThickness = new Thickness(1.0);
+        GridOverlay.SetSelectedCell(mSelectedCell.Row, mSelectedCell.Col, mSelectedCell.Color);
         SampleBar.Background = new SolidColorBrush(mSelectedCell.Color);
 
         RBox.Text = mSelectedCell.Color.R.ToString(null, null);
